@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Plan - Manual Entry</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Project shared styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       STEPPER BAR (13 steps)
+       - Hover on a circle -> tooltip shows step name
+       - Click on a circle -> jumps to that step
+       - Active step shows its label permanently next to the circle
+       NOTE: Only Step 1's real name is known ("Basic Course Details").
+       Steps 2-13 use placeholder names until their screenshots arrive.
+  ========================================================== -->
+  <div class="cp-stepper-bar">
+    <div class="cp-stepper-inner">
+
+      <div class="cp-step-circle-wrap active" data-step="1" data-bs-toggle="tooltip" title="Basic Course Details">
+        <div class="cp-step-circle">1</div>
+        <span class="cp-step-label">Basic Course Details</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="2" data-bs-toggle="tooltip" title="Step 2">
+        <div class="cp-step-circle">2</div>
+        <span class="cp-step-label">Step 2</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="3" data-bs-toggle="tooltip" title="Step 3">
+        <div class="cp-step-circle">3</div>
+        <span class="cp-step-label">Step 3</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="4" data-bs-toggle="tooltip" title="Step 4">
+        <div class="cp-step-circle">4</div>
+        <span class="cp-step-label">Step 4</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="5" data-bs-toggle="tooltip" title="Step 5">
+        <div class="cp-step-circle">5</div>
+        <span class="cp-step-label">Step 5</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="6" data-bs-toggle="tooltip" title="Step 6">
+        <div class="cp-step-circle">6</div>
+        <span class="cp-step-label">Step 6</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="7" data-bs-toggle="tooltip" title="Step 7">
+        <div class="cp-step-circle">7</div>
+        <span class="cp-step-label">Step 7</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="8" data-bs-toggle="tooltip" title="Step 8">
+        <div class="cp-step-circle">8</div>
+        <span class="cp-step-label">Step 8</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="9" data-bs-toggle="tooltip" title="Step 9">
+        <div class="cp-step-circle">9</div>
+        <span class="cp-step-label">Step 9</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="10" data-bs-toggle="tooltip" title="Step 10">
+        <div class="cp-step-circle">10</div>
+        <span class="cp-step-label">Step 10</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="11" data-bs-toggle="tooltip" title="Step 11">
+        <div class="cp-step-circle">11</div>
+        <span class="cp-step-label">Step 11</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="12" data-bs-toggle="tooltip" title="Step 12">
+        <div class="cp-step-circle">12</div>
+        <span class="cp-step-label">Step 12</span>
+      </div>
+
+      <div class="cp-step-circle-wrap" data-step="13" data-bs-toggle="tooltip" title="Step 13">
+        <div class="cp-step-circle">13</div>
+        <span class="cp-step-label">Step 13</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WIZARD CONTENT
+  ========================================================== -->
+  <div class="cp-wizard-wrapper">
+
+    <div class="cp-wizard-card">
+      <div class="cp-step-content">
+
+        <!-- ============ STEP 1: Basic Course Details ============ -->
+        <div class="cp-step-panel" data-step="1">
+
+          <!-- University Header -->
+          <div class="text-center mb-3">
+            <!-- BACKEND / ASSET: Replace with actual Presidency University
+                 logo image once provided. Placeholder shown below. -->
+            <div class="cp-uni-logo-placeholder mb-2">
+              <img src="assets/img/university-logo-placeholder.png"
+                   alt="Presidency University Logo"
+                   style="width:48px;height:48px;object-fit:contain;"
+                   onerror="this.style.display='none'" />
+              <div class="cp-uni-name">
+                PRESIDENCY<br />UNIVERSITY
+              </div>
+            </div>
+            <div class="cp-uni-subtext mb-2">
+              (Established under the Presidency University Act, 2013 of the Karnataka Act 41 of 2013)
+            </div>
+
+            <!-- BACKEND: "[2025-26" / "SEMESTER]" wrap the Odd/Even select.
+                 Academic year (2025-26) should come from the server /
+                 active academic-year config, not be hardcoded. -->
+            <div class="cp-red-bold mb-2">[<span id="academicYearText">2025-26</span></div>
+
+            <div class="mx-auto mb-2" style="max-width: 320px;">
+              <select id="oddEvenSelect" class="form-select cp-select">
+                <option value="Odd">Odd</option>
+                <option value="Even" selected>Even</option>
+              </select>
+            </div>
+
+            <div class="cp-red-bold mb-2">SEMESTER]</div>
+            <div class="cp-course-plan-heading mb-4">COURSE PLAN</div>
+          </div>
+
+          <!-- SCHOOL -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">School:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Auto-filled from the logged-in faculty's assigned
+                   School (e.g. GET /api/me -> school). Read-only. -->
+              <input type="text" class="form-control" id="school" value="PSIS" readonly />
+            </div>
+          </div>
+
+          <!-- DEPT -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Dept:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Auto-filled from the logged-in faculty's assigned
+                   Department (e.g. GET /api/me -> department). Read-only. -->
+              <input type="text" class="form-control" id="dept" value="CSE" readonly />
+            </div>
+          </div>
+
+          <!-- DATE OF ISSUE -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Date of Issue:</label>
+            <div class="cp-form-control-wrap">
+              <!-- Populated by JS with today + next 6 days. See page2-wizard.js -->
+              <select id="dateOfIssue" class="form-select cp-select"></select>
+            </div>
+          </div>
+
+          <!-- NAME OF THE PROGRAM -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Name of the Program:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Replace static optgroup/options with programs
+                   fetched dynamically, grouped by School, e.g.
+                   GET /api/schools-with-programs -->
+              <select id="nameOfProgram" class="form-select cp-select">
+                <option value="" selected>-- Select --</option>
+                <optgroup label="School of Information Science">
+                  <option value="BCA">BCA - Bachelor of Computer Applications</option>
+                  <option value="BCA-DS">BCA (Data Science)</option>
+                  <option value="BCA-AIML">BCA (AI &amp; Machine Learning)</option>
+                  <option value="BSC-CS">B.Sc. in Computer Science</option>
+                  <option value="BSC-AIDSCC">B.Sc. in AI, Data Science &amp; Cloud Computing</option>
+                  <option value="MCA">MCA - Master of Computer Applications</option>
+                  <option value="MSC-DS">M.Sc in Data Science</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <!-- PROGRAM NAME -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Program Name:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Relationship between "Name of the Program" and
+                   "Program Name" is not finalized yet. Built as an
+                   independent dropdown for now — revisit once confirmed
+                   whether this should cascade from the field above. -->
+              <select id="programName" class="form-select cp-select">
+                <option value="" selected>-- Select --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- P.R.C. APPROVAL REF -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">P.R.C. Approval Ref.:</label>
+            <div class="cp-form-control-wrap">
+              <input type="text" class="form-control" id="prcApprovalRef" placeholder="" />
+              <!-- BACKEND: Save as free text, or validate against an
+                   approvals list/table if PRC refs are tracked centrally. -->
+            </div>
+          </div>
+
+          <!-- YEAR -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Year:</label>
+            <div class="cp-form-control-wrap">
+              <div class="cp-year-radio-group">
+                <div class="cp-year-radio-item">
+                  <input type="radio" name="year" id="yearI" value="1" />
+                  <label for="yearI">I</label>
+                </div>
+                <div class="cp-year-radio-item">
+                  <input type="radio" name="year" id="yearII" value="2" />
+                  <label for="yearII">II</label>
+                </div>
+                <div class="cp-year-radio-item">
+                  <input type="radio" name="year" id="yearIII" value="3" />
+                  <label for="yearIII">III</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEMESTER (auto-calculated) -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Semester:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Auto-calculated from Year + Odd/Even selection
+                   (e.g. Year I + Odd = Sem 1, Year I + Even = Sem 2, etc.).
+                   Read-only on the client; server should also validate. -->
+              <input type="text" class="form-control" id="semester" readonly />
+            </div>
+          </div>
+
+          <!-- COURSE TITLE -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Course Title:</label>
+            <div class="cp-form-control-wrap">
+              <input type="text" class="form-control" id="courseTitle" />
+            </div>
+          </div>
+
+          <!-- COURSE CODE -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Course Code:</label>
+            <div class="cp-form-control-wrap">
+              <input type="text" class="form-control" id="courseCode" />
+              <!-- BACKEND: Optionally auto-suggest/validate course code
+                   uniqueness against existing course catalog. -->
+            </div>
+          </div>
+
+          <!-- COURSE CREDIT STRUCTURE -->
+          <div class="cp-form-row align-items-start">
+            <label class="cp-form-label">Course Credit Structure:</label>
+            <div class="cp-form-control-wrap cp-credit-structure">
+              <div class="cp-credit-item">
+                <select id="creditL" class="form-select cp-select">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div class="cp-credit-dash">-</div>
+              <div class="cp-credit-item">
+                <select id="creditT" class="form-select cp-select">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div class="cp-credit-dash">-</div>
+              <div class="cp-credit-item">
+                <select id="creditP" class="form-select cp-select">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div class="cp-credit-dash">-</div>
+              <div class="cp-credit-item">
+                <!-- BACKEND: Auto-calculated total credits = L + T + P
+                     (or per university's credit formula). Read-only. -->
+                <input type="text" class="form-control" id="creditTotal" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTACT HOURS (auto-calculated) -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Contact Hours:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Auto-calculated from Course Credit Structure
+                   using the university's contact-hours formula. Read-only
+                   on client; server should compute/validate the value. -->
+              <input type="text" class="form-control" id="contactHours" readonly />
+            </div>
+          </div>
+
+          <!-- COURSE IC -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Course IC:</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Replace with faculty list fetched from server,
+                   e.g. GET /api/departments/{dept}/faculty -->
+              <select id="courseIC" class="form-select cp-select">
+                <option value="renuka" selected>Dr. Renuka Devi M</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- COURSE INSTRUCTOR(S) -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Course Instructor(s):</label>
+            <div class="cp-form-control-wrap">
+              <!-- BACKEND: Replace with faculty list fetched from server.
+                   Confirm whether multiple instructors should be
+                   selectable (multi-select) or single, as needed. -->
+              <select id="courseInstructors" class="form-select cp-select">
+                <option value="" selected>Select Instructor</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- COURSE URL -->
+          <div class="cp-form-row">
+            <label class="cp-form-label">Course URL:</label>
+            <div class="cp-form-control-wrap">
+              <input type="url" class="form-control" id="courseUrl" placeholder="" />
+            </div>
+          </div>
+
+        </div>
+        <!-- ============ END STEP 1 ============ -->
+
+        <!-- ============ STEPS 2-13 (placeholders) ============ -->
+        <!-- BACKEND/UI: Each of these will be built out fully once its
+             screenshot + workflow is provided, following the same
+             cp-form-row pattern used in Step 1. -->
+        <div class="cp-step-panel d-none" data-step="2">
+          <div class="cp-placeholder-step">Step 2 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="3">
+          <div class="cp-placeholder-step">Step 3 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="4">
+          <div class="cp-placeholder-step">Step 4 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="5">
+          <div class="cp-placeholder-step">Step 5 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="6">
+          <div class="cp-placeholder-step">Step 6 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="7">
+          <div class="cp-placeholder-step">Step 7 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="8">
+          <div class="cp-placeholder-step">Step 8 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="9">
+          <div class="cp-placeholder-step">Step 9 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="10">
+          <div class="cp-placeholder-step">Step 10 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="11">
+          <div class="cp-placeholder-step">Step 11 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="12">
+          <div class="cp-placeholder-step">Step 12 content coming soon</div>
+        </div>
+        <div class="cp-step-panel d-none" data-step="13">
+          <div class="cp-placeholder-step">Step 13 content coming soon</div>
+        </div>
+
+      </div>
+      <!-- /.cp-step-content -->
+    </div>
+    <!-- /.cp-wizard-card -->
+
+    <!-- Floating scroll-to-top / scroll-to-bottom buttons -->
+    <div class="cp-scroll-fab-group">
+      <button type="button" class="cp-scroll-fab" id="scrollUpFab" aria-label="Scroll to top">&uarr;</button>
+      <button type="button" class="cp-scroll-fab" id="scrollDownFab" aria-label="Scroll to bottom">&darr;</button>
+    </div>
+
+  </div>
+  <!-- /.cp-wizard-wrapper -->
+
+  <!-- Previous / Next -->
+  <div class="cp-wizard-nav">
+    <button type="button" id="wizardPrevBtn" class="btn btn-cp-primary">Previous</button>
+    <button type="button" id="wizardNextBtn" class="btn btn-cp-primary">Next</button>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Page specific script -->
+  <script src="assets/js/page2-wizard.js"></script>
+</body>
+</html>

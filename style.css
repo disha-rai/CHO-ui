@@ -1,0 +1,337 @@
+/* =========================================================
+   Global Design Tokens
+   Shared across ALL pages of the Course Plan project.
+   Keep colors / fonts consistent here so every page matches.
+========================================================= */
+:root {
+  --cp-navy: #0a2240;          /* dark navy used for headings & buttons */
+  --cp-navy-hover: #133a63;    /* slightly lighter navy for hover state */
+  --cp-body-bg: #f4f6f9;       /* page background (soft grey-blue) */
+  --cp-card-bg: #ffffff;
+  --cp-text-muted: #6c757d;    /* subtitle / description text */
+  --cp-radius-lg: 16px;
+  --cp-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --cp-shadow-hover: 0 18px 35px rgba(0, 0, 0, 0.14);
+}
+
+body {
+  background-color: var(--cp-body-bg);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+/* Page heading */
+.cp-page-title {
+  color: var(--cp-navy);
+  font-weight: 700;
+}
+
+.cp-page-subtitle {
+  color: var(--cp-text-muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Choice Cards (Start from Scratch / Smart Auto-Fill) ---------- */
+.cp-choice-card {
+  background-color: var(--cp-card-bg);
+  border: none;
+  border-radius: var(--cp-radius-lg);
+  box-shadow: var(--cp-shadow);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* "jump" effect on hover as described by client */
+.cp-choice-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--cp-shadow-hover);
+  cursor: pointer;
+}
+
+.cp-choice-card h2 {
+  color: var(--cp-navy);
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.cp-choice-card p {
+  color: var(--cp-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Primary navy buttons used throughout the project */
+.btn-cp-primary {
+  background-color: var(--cp-navy);
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cp-primary:hover {
+  background-color: var(--cp-navy-hover);
+  color: #fff;
+}
+
+/* Select dropdown styling to match screenshot */
+.cp-select {
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  width: 100%;
+}
+
+.cp-select:focus {
+  border-color: var(--cp-navy);
+  box-shadow: 0 0 0 0.2rem rgba(10, 34, 64, 0.15);
+}
+
+/* =========================================================
+   Manual Entry Wizard (Page 2) — 13-step stepper + form
+========================================================= */
+
+/* ---------- Top Stepper Bar ---------- */
+.cp-stepper-bar {
+  background-color: var(--cp-navy);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.cp-stepper-bar .cp-stepper-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.1rem;
+}
+
+.cp-step-circle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cp-step-circle {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--cp-navy);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cp-step-circle-wrap:hover .cp-step-circle {
+  transform: scale(1.08);
+}
+
+.cp-step-circle-wrap.active .cp-step-circle {
+  border-color: #ffc107; /* gold/yellow ring for active step */
+}
+
+.cp-step-label {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: none; /* shown only for the active step */
+}
+
+.cp-step-circle-wrap.active .cp-step-label {
+  display: inline-block;
+}
+
+/* ---------- Wizard Card ---------- */
+.cp-wizard-wrapper {
+  max-width: 1000px;
+  margin: 2.5rem auto;
+  position: relative;
+  padding-right: 55px; /* space for floating scroll buttons */
+}
+
+.cp-wizard-card {
+  background-color: #e9edf1;
+  border-radius: var(--cp-radius-lg);
+  box-shadow: var(--cp-shadow);
+  padding: 2.5rem 2.5rem 2rem;
+}
+
+.cp-step-content {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+/* custom navy scrollbar to match screenshot */
+.cp-step-content::-webkit-scrollbar {
+  width: 8px;
+}
+.cp-step-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cp-step-content::-webkit-scrollbar-thumb {
+  background-color: var(--cp-navy);
+  border-radius: 4px;
+}
+
+/* Firefox */
+.cp-step-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cp-navy) transparent;
+}
+
+/* ---------- University Header ---------- */
+.cp-uni-logo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.cp-uni-name {
+  color: var(--cp-navy);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.cp-uni-subtext {
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.cp-red-bold {
+  color: #d32f2f;
+  font-weight: 700;
+}
+
+.cp-course-plan-heading {
+  color: #000;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+/* ---------- Form Rows ---------- */
+.cp-form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.cp-form-label {
+  flex: 0 0 260px;
+  max-width: 260px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+.cp-form-control-wrap {
+  flex: 1 1 auto;
+  min-width: 220px;
+}
+
+.cp-form-control-wrap .form-control,
+.cp-form-control-wrap .form-select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 0.55rem 0.9rem;
+}
+
+.cp-form-control-wrap .form-control:disabled,
+.cp-form-control-wrap .form-select:disabled {
+  background-color: #eceff1;
+  color: #495057;
+}
+
+/* Credit structure segmented row */
+.cp-credit-structure .cp-credit-item {
+  margin-bottom: 0.6rem;
+}
+.cp-credit-structure .cp-credit-dash {
+  text-align: center;
+  color: #555;
+  margin: 0.15rem 0;
+}
+
+/* Year radio group */
+.cp-year-radio-group {
+  display: flex;
+  gap: 2.5rem;
+}
+.cp-year-radio-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.cp-year-radio-item input[type="radio"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Floating Scroll Buttons ---------- */
+.cp-scroll-fab-group {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cp-scroll-fab {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--cp-navy);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--cp-shadow);
+  transition: background-color 0.2s ease;
+}
+.cp-scroll-fab:hover {
+  background-color: var(--cp-navy-hover);
+}
+
+/* ---------- Wizard Nav Buttons ---------- */
+.cp-wizard-nav {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.25rem;
+}
+
+/* Placeholder step (steps 2-13 until their screenshots arrive) */
+.cp-placeholder-step {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  font-style: italic;
+  border: 2px dashed #ced4da;
+  border-radius: 12px;
+}
